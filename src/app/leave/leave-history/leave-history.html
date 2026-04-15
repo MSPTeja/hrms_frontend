@@ -1,0 +1,41 @@
+<div class="leave-history-page">
+  <div class="page-header">
+    <h2>Leave History</h2>
+    <p>Track all submitted leave requests</p>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Leave Type</th>
+          <th>From Date</th>
+          <th>To Date</th>
+          <th>Days</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let leave of leaveRequests">
+          <td>{{ leave.type }}</td>
+          <td>{{ leave.fromDate }}</td>
+          <td>{{ leave.toDate }}</td>
+          <td>{{ leave.days }}</td>
+          <td>
+            <span
+              class="status-badge"
+              [ngClass]="{
+                'approved': leave.status === 'Approved',
+                'pending': leave.status === 'Pending',
+                'rejected': leave.status === 'Rejected'
+              }"
+            >
+              {{ leave.status }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
